@@ -1,14 +1,17 @@
-<html>
+<!DOCTYPE html>
+<html lang="fr">
     <head>
         <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
         <meta name="theme-color" content="#0b1020">
         <title>Mon portfolio</title>
+        <script>document.documentElement.classList.add("js");</script>
         <link rel="stylesheet" href="style.css">
+        <link rel="stylesheet" href="extras.css">
         <link rel="icon" href="icon.png">
     </head>
     <body>
-        <div class="settings">
+        <div class="settings" data-from="right">
             <button class="settings__button" id="settings-button" type="button"
                 aria-label="Paramètres" aria-expanded="false" aria-controls="settings-menu">⚙︎</button>
             <div class="settings__menu" id="settings-menu" hidden>
@@ -25,13 +28,13 @@
             </div>
         </div>
         <header class="hero">
-            <p class="eyebrow">Portfolio</p>
-            <h1>Mon Portfolio</h1>
-            <p class="hero-text">Bienvenue dans mon univers créatif.</p>
-            <a class="scroll-link" href="#a_propos">Découvrir <span aria-hidden="true">↓</span></a>
+            <p class="eyebrow" data-from="top">Portfolio</p>
+            <h1 data-from="top">Mon Portfolio</h1>
+            <p class="hero-text" data-from="top">Bienvenue dans mon univers créatif.</p>
+            <a class="scroll-link" href="#a_propos" data-from="top">Découvrir <span aria-hidden="true">↓</span></a>
         </header>
         <main class="sections">
-            <section id="a_propos">
+            <section id="a_propos" data-from="left">
                 <p class="section-number">01</p>
                 <h2>À propos</h2>
                 <div>
@@ -45,7 +48,7 @@
                     </p>
                 </div>
             </section>
-            <section>
+            <section data-from="right">
                 <p class="section-number">02</p>
                 <h2 id="competences">Compétences</h2>
                 <div>
@@ -57,7 +60,7 @@
                     <p> Je suis capable de parler avec les gens qui utilise la même langue que moi </p>
                 </div>
             </section>
-            <section id="projets">
+            <section id="projets" data-from="bottom">
                 <p class="section-number">03</p>
                 <h2 id="Projets">Projets</h2>
                 <div class="project-carousel" aria-label="Carrousel de projets">
@@ -75,37 +78,51 @@
                     </div>
                 </div>
             </section>
-            <section>
+            <section id="contact" data-from="left">
                 <p class="section-number">04</p>
                 <h2 id="Contact">Contact</h2>
-                <div>
-                    <h3> Mes coordonnées </h3>
-                    <p>
-                         Tel : 06 12 34 56 78 <br>
-                         Mail : portfolio@ftg.fr <br>
-                         Adresse : 86 rue Pompidou 44846 LA MARNE <br>
-                         <a href="https://openapi.fr/assets/content/fr/news/images/social_image/immagini850x420-136.png" target="_blank">Mon Github</a>
-                    </p>
-                </div>
-                <div>
-                    <h3> Me contacter </h3>
-                    <form action="/"> <!--A définir selon le fichier utilisé par la suite-->
-                        <label for="nom">Nom</label>
-                        <input type="text" id="nom" name="nom" placeholder="Dupont de Ligonnès" required>
-                        <br>
-                        <label for="prenom">Prenom</label>
-                        <input type="text" id="prenom" name="prenom" placeholder="Xavier">
-                        <br>
+                <p class="availability">
+                    <span class="availability__dot" aria-hidden="true"></span>
+                    Disponible pour un stage ou une alternance
+                </p>
+                <ul class="contact-list">
+                    <li><span>Mail</span><a href="mailto:portfolio@ftg.fr">portfolio@ftg.fr</a></li>
+                    <li><span>Téléphone</span><a href="tel:+33612345678">06 12 34 56 78</a></li>
+                    <li><span>Adresse</span>86 rue Pompidou, 44846 La Marne</li>
+                    <li><span>GitHub</span><a href="https://github.com/" target="_blank" rel="noopener">github.com/mon-pseudo</a></li>
+                    <li><span>LinkedIn</span><a href="https://www.linkedin.com/" target="_blank" rel="noopener">linkedin.com/in/mon-profil</a></li>
+                    <li><span>Réponse</span>Sous 48 h en général</li>
+                </ul>
+                <a class="button" href="CV.pdf" download>Télécharger mon CV</a>
+            </section>
+            <section id="me-contacter" data-from="right">
+                <p class="section-number">05</p>
+                <h2>Me Contacter</h2>
+                <form class="contact-form" action="/"> <!--A définir selon le fichier utilisé par la suite-->
+                    <div class="field-row">
+                        <div class="field">
+                            <label for="nom">Nom</label>
+                            <input type="text" id="nom" name="nom" placeholder="Dupont de Ligonnès" autocomplete="family-name" required>
+                        </div>
+                        <div class="field">
+                            <label for="prenom">Prénom</label>
+                            <input type="text" id="prenom" name="prenom" placeholder="Xavier" autocomplete="given-name">
+                        </div>
+                    </div>
+                    <div class="field">
                         <label for="mail">Adresse mail</label>
-                        <input type="email" id="mail" name="mail" placeholder="mon-email@truc.com" required>
-                        <br>
+                        <input type="email" id="mail" name="mail" placeholder="mon-email@truc.com" autocomplete="email" required>
+                    </div>
+                    <div class="field">
                         <label for="message">Message</label>
-                        <input type="text" id="message" name="prenom" placeholder="Taper votre message ici..." required maxlength="300">
-                    </form> 
-                </div>
+                        <textarea id="message" name="message" rows="5" placeholder="Taper votre message ici..." required maxlength="300"></textarea>
+                    </div>
+                    <button class="button" type="submit">Envoyer le message</button>
+                </form>
             </section>
         </main>
         <script src="carrousel_projets.js" defer></script>
         <script src="parametres.js" defer></script>
+        <script src="animations.js" defer></script>
     </body>
 </html>

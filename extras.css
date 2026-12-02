@@ -1,0 +1,264 @@
+/* À charger APRÈS style.css */
+
+:root {
+    --panel: #121830;
+    --line: rgba(178, 185, 211, 0.18);
+    --field-bg: rgba(255, 255, 255, 0.05);
+}
+
+:root[data-theme="light"] {
+    --field-bg: rgba(27, 29, 46, 0.04);
+}
+
+html,
+body {
+    overflow-x: clip; /* évite le scroll horizontal pendant les animations */
+}
+
+/* ---------- Boutons ---------- */
+.button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.75rem;
+    padding: 0.7rem 1.4rem;
+    border: 1px solid rgba(167, 139, 250, 0.45);
+    border-radius: 999px;
+    background: rgba(167, 139, 250, 0.14);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+    background: rgba(167, 139, 250, 0.26);
+}
+
+/* ---------- Bloc Contact ---------- */
+.availability {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 1rem 0 0;
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.availability__dot {
+    flex: none;
+    width: 0.6rem;
+    height: 0.6rem;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.18);
+}
+
+.contact-list {
+    display: grid;
+    gap: 0.25rem;
+    margin: 1.25rem 0 1.5rem;
+    padding: 0;
+    list-style: none;
+}
+
+.contact-list li {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--line);
+    overflow-wrap: anywhere;
+}
+
+.contact-list li > span {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+.contact-list a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+.contact-list a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Formulaire ---------- */
+.contact-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1.5rem;
+}
+
+.field-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.field {
+    display: grid;
+    gap: 0.4rem;
+    min-width: 0;
+}
+
+.field label {
+    color: var(--muted);
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.field input,
+.field textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 0.8rem;
+    background: var(--field-bg);
+    color: inherit;
+    font: inherit;
+    transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.field textarea {
+    min-height: 8rem;
+    resize: vertical;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+    color: var(--muted);
+    opacity: 0.7;
+}
+
+.field input:hover,
+.field textarea:hover {
+    border-color: rgba(167, 139, 250, 0.45);
+}
+
+.field input:focus,
+.field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(167, 139, 250, 0.25);
+}
+
+.contact-form .button {
+    justify-self: start;
+}
+
+/* ---------- Animations d'arrivée ---------- */
+/* On utilise "translate" (et non "transform") pour ne pas casser les effets au survol */
+.js [data-from] {
+    opacity: 0;
+    transition-property: translate, opacity, transform, border-color, background-color;
+    transition-duration: 3s, 3s, 180ms, 180ms, 180ms;
+    transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1), ease, ease, ease, ease;
+    transition-delay: var(--delay, 0s), var(--delay, 0s), 0s, 0s, 0s;
+}
+
+.js [data-from="left"]   { translate: -110vw 0; }
+.js [data-from="right"]  { translate: 110vw 0; }
+.js [data-from="top"]    { translate: 0 -70vh; }
+.js [data-from="bottom"] { translate: 0 70vh; }
+
+.js [data-from].is-visible {
+    opacity: 1;
+    translate: 0 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js [data-from] {
+        opacity: 1;
+        translate: none;
+        transition: none;
+    }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 900px) {
+    .sections {
+        width: min(100% - 2rem, 760px);
+    }
+}
+
+@media (max-width: 600px) {
+    .sections {
+        width: min(100% - 2rem, 560px);
+        gap: 0.9rem;
+    }
+
+    .hero {
+        padding: 5rem 1rem 3.5rem;
+    }
+
+    .hero h1 {
+        font-size: clamp(2.6rem, 14vw, 4rem);
+    }
+
+    .sections section {
+        padding: 1.25rem;
+    }
+
+    /* Bouton paramètres plus grand et menu qui reste dans l'écran */
+    .settings {
+        top: max(0.75rem, env(safe-area-inset-top));
+        right: max(0.75rem, env(safe-area-inset-right));
+    }
+
+    .settings__button {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .settings__menu {
+        min-width: 0;
+        width: min(260px, calc(100vw - 1.5rem));
+    }
+
+    /* Cibles tactiles confortables */
+    .project-carousel__button {
+        width: 3rem;
+        height: 3rem;
+    }
+
+    .project-carousel__indicator {
+        position: relative;
+    }
+
+    .project-carousel__indicator::after {
+        position: absolute;
+        inset: -0.9rem -0.35rem;
+        content: "";
+    }
+
+    .project-card {
+        padding: 1.25rem;
+    }
+
+    .contact-list li {
+        grid-template-columns: 1fr;
+        gap: 0.1rem;
+    }
+
+    .field-row {
+        grid-template-columns: 1fr;
+    }
+
+    /* 16px minimum : évite le zoom automatique d'iOS dans les champs */
+    .field input,
+    .field textarea {
+        font-size: 1rem;
+    }
+
+    .contact-form .button,
+    .sections .button {
+        width: 100%;
+    }
+}

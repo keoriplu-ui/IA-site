@@ -376,6 +376,11 @@ h2 {
     background-clip: text;
 }
 
+:root[data-theme="light"] .hero::before {
+    border-color: rgba(109, 74, 255, 0.65);
+    box-shadow: 0 0 0 70px rgba(109, 74, 255, 0.12), 0 0 0 140px rgba(109, 74, 255, 0.08);
+}
+
 :root[data-theme="light"] .scroll-link,
 :root[data-theme="light"] .project-carousel__button,
 :root[data-theme="light"] .project-carousel__indicator {
