@@ -98,31 +98,33 @@
             <section id="me-contacter" data-from="right">
                 <p class="section-number">05</p>
                 <h2>Me Contacter</h2>
-                <form class="contact-form" action="/"> <!--A définir selon le fichier utilisé par la suite-->
+                <form class="contact-form" action="https://formspree.io/f/xkjrdvep" method="POST">
                     <div class="field-row">
                         <div class="field">
                             <label for="nom">Nom</label>
-                            <input type="text" id="nom" name="nom" placeholder="Dupont de Ligonnès" autocomplete="family-name" required>
+                            <input type="text" id="nom" name="nom" placeholder="Dupont de Ligonnès" required>
                         </div>
                         <div class="field">
                             <label for="prenom">Prénom</label>
-                            <input type="text" id="prenom" name="prenom" placeholder="Xavier" autocomplete="given-name">
+                            <input type="text" id="prenom" name="prenom" placeholder="Xavier">
                         </div>
                     </div>
                     <div class="field">
                         <label for="mail">Adresse mail</label>
-                        <input type="email" id="mail" name="mail" placeholder="mon-email@truc.com" autocomplete="email" required>
+                        <input type="email" id="mail" name="email" placeholder="mon-email@truc.com" required>
                     </div>
                     <div class="field">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Taper votre message ici..." required maxlength="300"></textarea>
+                        <textarea id="message" name="message" placeholder="Taper votre message ici..." required maxlength="300"></textarea>
                     </div>
-                    <button class="button" type="submit">Envoyer le message</button>
+                    <button type="submit" class="button" type="submit" id="submit-button">Envoyer le message</button>
+                    <p id="form-status" role="status"></p>
                 </form>
             </section>
         </main>
         <script src="carrousel_projets.js" defer></script>
         <script src="parametres.js" defer></script>
         <script src="animations.js" defer></script>
+        <script src="formulaire.js" defer></script>
     </body>
 </html>
