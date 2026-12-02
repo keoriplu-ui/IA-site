@@ -72,13 +72,16 @@ h2 {
 
 .hero h1 {
     margin: 0;
+    padding-right: 0.1em; /* compense le letter-spacing négatif */
     font-size: clamp(3.5rem, 10vw, 7.5rem);
     font-weight: 800;
     letter-spacing: -0.075em;
-    line-height: 1;
+    line-height: 1.1; /* évite aussi de rogner le haut et le bas des lettres */
     background: linear-gradient(120deg, #fff 20%, #c4b5fd 75%, #8b9cfb);
+    -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
+    -webkit-text-fill-color: transparent;
 }
 
 .hero-text {
