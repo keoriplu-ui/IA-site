@@ -1,0 +1,17 @@
+[
+    {
+        "title": "Projet Helldivers2",
+        "category": "HTML/CSS",
+        "description": "Ce projet consistait à créer une page web lisible sur ordinateur et sur téléphone sur le sujet que l'on souhaitait. Ce site est la plateforme de recrutement des S.E.A.F approuvé par le ministère de la Défence et celui de la Vérité. Il décrit parfaitment les différents ennemis qui menace la magnifique démocratie de la Super-Terre et montre les 4 corps d'armée que peuvent rejoindre les nouvelles recrues des S.E.A.F."
+    },
+    {
+        "title": "Projet Jeu",
+        "category": "Python/Pyxel",
+        "description": "Ce projet vient d'une idée personnel qui était de créer un petit jeu vidéo pour quelqu'un. Ne maîtrisant absolument pas le domaine graphique du jeu vidéo et ne sachant coder qu'en python lors du commencement, j'ai décider de faire ce jeu en python avec la bibliothèque pyxel. Le jeu consiste en une survie dans laquelle le personnage doit récolter des ressources afin de bâtir son petit village."
+    },
+    {
+        "title": "Projet RED",
+        "category": "Golang",
+        "description": "Le projet RED est l'application concrète de toutes les connaissances acquises sur le golang en seulement 2 semaines. Il s'agit d'un RPG fonctionnant dans le terminal de commande dans lequel nous incarnons un héros qui part chassez des monstres afin de battre les mages responsable de tout le bazar fais dans le paisible monde de sombre obscur."
+    }
+]

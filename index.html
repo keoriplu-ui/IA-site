@@ -1,0 +1,111 @@
+<html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#0b1020">
+        <title>Mon portfolio</title>
+        <link rel="stylesheet" href="style.css">
+        <link rel="icon" href="icon.png">
+    </head>
+    <body>
+        <div class="settings">
+            <button class="settings__button" id="settings-button" type="button"
+                aria-label="Paramètres" aria-expanded="false" aria-controls="settings-menu">⚙︎</button>
+            <div class="settings__menu" id="settings-menu" hidden>
+                <div class="settings__row">
+                    <span>Thème <small>(jour ← → nuit)</small></span>
+                    <button class="switch" id="theme-switch" type="button" role="switch"
+                            aria-checked="true" aria-label="Basculer entre mode jour et mode nuit"></button>
+                </div>
+                <div class="settings__row">
+                    <span>Mode fou</span>
+                    <button class="switch" id="crazy-switch" type="button" role="switch"
+                            aria-checked="false" aria-label="Mode fou"></button>
+                </div>
+            </div>
+        </div>
+        <header class="hero">
+            <p class="eyebrow">Portfolio</p>
+            <h1>Mon Portfolio</h1>
+            <p class="hero-text">Bienvenue dans mon univers créatif.</p>
+            <a class="scroll-link" href="#a_propos">Découvrir <span aria-hidden="true">↓</span></a>
+        </header>
+        <main class="sections">
+            <section id="a_propos">
+                <p class="section-number">01</p>
+                <h2>À propos</h2>
+                <div>
+                    <p> Je ne sais pas trop quoi écrire donc je vais noter un peu 
+                        n'importe quoi dans ce paragraphe afin qu'il semble à peu 
+                        prêt remplis lorsqu'on regardera sur le projet. <strong>Badibum 
+                        slibagudum</strong>, ça ne veut rien dire mais je trouve ça rigolo. 
+                        Les seuls mots de latins que je connais sont rosa, puebla, 
+                        deus et dominus qui appartiennent à la première et la 
+                        deuxième déclinaison.
+                    </p>
+                </div>
+            </section>
+            <section>
+                <p class="section-number">02</p>
+                <h2 id="competences">Compétences</h2>
+                <div>
+                    <h3> Technique </h3>
+                    <p> Je sais faire mes lacets tout seul avec uniquement ma main gauche</p>
+                    <h3> Humaine </h3>
+                    <p> Je suis un excellent ami qui sais s'amuser dans la vie </p>
+                    <h3> Linguistique </h3>
+                    <p> Je suis capable de parler avec les gens qui utilise la même langue que moi </p>
+                </div>
+            </section>
+            <section id="projets">
+                <p class="section-number">03</p>
+                <h2 id="Projets">Projets</h2>
+                <div class="project-carousel" aria-label="Carrousel de projets">
+                    <div class="project-carousel__viewport" id="project-carousel-content" aria-live="polite">
+                        <p class="project-carousel__status">Chargement des projets...</p>
+                    </div>
+                    <div class="project-carousel__controls" id="project-carousel-controls" hidden>
+                        <button class="project-carousel__button" id="previous-project" type="button" aria-label="Projet précédent">
+                            <span aria-hidden="true">←</span>
+                        </button>
+                        <div class="project-carousel__indicators" id="project-carousel-indicators" aria-label="Choisir un projet"></div>
+                        <button class="project-carousel__button" id="next-project" type="button" aria-label="Projet suivant">
+                            <span aria-hidden="true">→</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <section>
+                <p class="section-number">04</p>
+                <h2 id="Contact">Contact</h2>
+                <div>
+                    <h3> Mes coordonnées </h3>
+                    <p>
+                         Tel : 06 12 34 56 78 <br>
+                         Mail : portfolio@ftg.fr <br>
+                         Adresse : 86 rue Pompidou 44846 LA MARNE <br>
+                         <a href="https://openapi.fr/assets/content/fr/news/images/social_image/immagini850x420-136.png" target="_blank">Mon Github</a>
+                    </p>
+                </div>
+                <div>
+                    <h3> Me contacter </h3>
+                    <form action="/"> <!--A définir selon le fichier utilisé par la suite-->
+                        <label for="nom">Nom</label>
+                        <input type="text" id="nom" name="nom" placeholder="Dupont de Ligonnès" required>
+                        <br>
+                        <label for="prenom">Prenom</label>
+                        <input type="text" id="prenom" name="prenom" placeholder="Xavier">
+                        <br>
+                        <label for="mail">Adresse mail</label>
+                        <input type="email" id="mail" name="mail" placeholder="mon-email@truc.com" required>
+                        <br>
+                        <label for="message">Message</label>
+                        <input type="text" id="message" name="prenom" placeholder="Taper votre message ici..." required maxlength="300">
+                    </form> 
+                </div>
+            </section>
+        </main>
+        <script src="carrousel_projets.js" defer></script>
+        <script src="parametres.js" defer></script>
+    </body>
+</html>
