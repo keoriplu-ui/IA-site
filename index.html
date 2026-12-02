@@ -64,17 +64,19 @@
                 <p class="section-number">03</p>
                 <h2 id="Projets">Projets</h2>
                 <div class="project-carousel" aria-label="Carrousel de projets">
-                    <div class="project-carousel__viewport" id="project-carousel-content" aria-live="polite">
-                        <p class="project-carousel__status">Chargement des projets...</p>
-                    </div>
-                    <div class="project-carousel__controls" id="project-carousel-controls" hidden>
-                        <button class="project-carousel__button" id="previous-project" type="button" aria-label="Projet précédent">
-                            <span aria-hidden="true">←</span>
-                        </button>
-                        <div class="project-carousel__indicators" id="project-carousel-indicators" aria-label="Choisir un projet"></div>
-                        <button class="project-carousel__button" id="next-project" type="button" aria-label="Projet suivant">
+                    <div class="project-filters" id="project-carousel-filters" aria-label="Filtrer par catégorie"></div>
+                        <div class="project-carousel__viewport" id="project-carousel-content" aria-live="polite">
+                            <p class="project-carousel__status">Chargement des projets...</p>
+                        </div>
+                        <div class="project-carousel__controls" id="project-carousel-controls" hidden>
+                            <button class="project-carousel__button" id="previous-project" type="button" aria-label="Projet précédent">
+                                <span aria-hidden="true">←</span>
+                            </button>
+                            <div class="project-carousel__indicators" id="project-carousel-indicators" aria-label="Choisir un projet"></div>
+                            <button class="project-carousel__button" id="next-project" type="button" aria-label="Projet suivant">
                             <span aria-hidden="true">→</span>
                         </button>
+                        </div>
                     </div>
                 </div>
             </section>
@@ -122,9 +124,20 @@
                 </form>
             </section>
         </main>
+        <footer class="footer">
+            <p class="eyebrow footer__eyebrow">Merci de votre visite</p>
+            <p class="footer__count">
+                Ce site a été visité <span class="footer__badge" id="visit-count">0</span> fois
+            </p>
+            <p class="footer__credit">
+                © 2026 · Conçu et développé par
+                <a href="#Contact" rel="author">Kéori PLU</a>
+            </p>
+        </footer>
         <script src="carrousel_projets.js" defer></script>
         <script src="parametres.js" defer></script>
         <script src="animations.js" defer></script>
         <script src="formulaire.js" defer></script>
+        <script src="compteur.js" defer></script>
     </body>
 </html>

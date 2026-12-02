@@ -1,9 +1,11 @@
 const content = document.querySelector("#project-carousel-content");
 const controls = document.querySelector("#project-carousel-controls");
 const indicators = document.querySelector("#project-carousel-indicators");
+const filters = document.querySelector("#project-carousel-filters");
 const previousButton = document.querySelector("#previous-project");
 const nextButton = document.querySelector("#next-project");
 
+let allProjects = [];
 let projects = [];
 let currentProject = 0;
 
@@ -24,8 +26,46 @@ function showProject(index) {
     card.append(category, title, description);
     content.replaceChildren(card);
 
-    for (const [index, indicator] of Array.from(indicators.children).entries()) {
-        indicator.setAttribute("aria-current", String(index === currentProject));
+    for (const [i, indicator] of Array.from(indicators.children).entries()) {
+        indicator.setAttribute("aria-current", String(i === currentProject));
+    }
+}
+
+function renderIndicators() {
+    indicators.replaceChildren();
+    for (const [index, project] of projects.entries()) {
+        const indicator = document.createElement("button");
+        indicator.className = "project-carousel__indicator";
+        indicator.type = "button";
+        indicator.setAttribute("aria-label", `Afficher le projet ${index + 1} : ${project.title}`);
+        indicator.addEventListener("click", () => showProject(index));
+        indicators.append(indicator);
+    }
+}
+
+function applyFilter(category) {
+    projects = category === "Tous"
+        ? allProjects
+        : allProjects.filter((project) => project.category === category);
+
+    for (const button of filters.children) {
+        button.setAttribute("aria-pressed", String(button.dataset.category === category));
+    }
+
+    renderIndicators();
+    showProject(0);
+}
+
+function renderFilters() {
+    const categories = ["Tous", ...new Set(allProjects.map((project) => project.category))];
+    for (const category of categories) {
+        const button = document.createElement("button");
+        button.className = "project-filter";
+        button.type = "button";
+        button.textContent = category;
+        button.dataset.category = category;
+        button.addEventListener("click", () => applyFilter(category));
+        filters.append(button);
     }
 }
 
@@ -45,25 +85,17 @@ fetch("Carrousel_projets.json")
             throw new Error("Le fichier doit contenir une liste de projets valides.");
         }
 
-        projects = data;
-        if (projects.length === 0) {
+        allProjects = data;
+        if (allProjects.length === 0) {
             content.textContent = "Aucun projet pour le moment. Ajoutez-en dans Carrousel_projets.json.";
             return;
         }
 
-        for (const [index, project] of projects.entries()) {
-            const indicator = document.createElement("button");
-            indicator.className = "project-carousel__indicator";
-            indicator.type = "button";
-            indicator.setAttribute("aria-label", `Afficher le projet ${index + 1} : ${project.title}`);
-            indicator.addEventListener("click", () => showProject(index));
-            indicators.append(indicator);
-        }
-
+        renderFilters();
         controls.hidden = false;
         previousButton.addEventListener("click", () => showProject(currentProject - 1));
         nextButton.addEventListener("click", () => showProject(currentProject + 1));
-        showProject(0);
+        applyFilter("Tous");
     })
     .catch((error) => {
         console.error("Impossible de charger le carrousel de projets :", error);
